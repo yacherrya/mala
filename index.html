@@ -1,0 +1,1584 @@
+```
+<style>
+    /* --- CSS VARIABLES & COLOR PALETTE --- */
+    :root {
+        --cherry-red: #A81C30;
+        --soft-rose: #FBCFE8;
+        --cream-white: #FAFAF9;
+        --warm-ivory: #F7F4EB;
+        --blush-pink: #FFF1F2;
+        --deep-burgundy: #4C0519;
+        --muted-gold: #C5A059;
+        --soft-brown: #78350F;
+        --text-main: #1C1917;
+        --text-muted: #6B6661;
+        --border-color: #E7E5E4;
+        --white: #FFFFFF;
+        --shadow-subtle: 0 4px 20px rgba(168, 28, 48, 0.04);
+        --shadow-premium: 0 12px 30px rgba(76, 5, 25, 0.06);
+        --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* --- GLOBAL RESETS --- */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--cream-white);
+        color: var(--text-main);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+        transition: var(--transition);
+    }
+
+    ul {
+        list-style: none;
+    }
+
+    input, button {
+        font-family: inherit;
+        border: none;
+        outline: none;
+    }
+
+    /* --- LAYOUT STRUCTURE --- */
+    .app-container {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+
+    .dashboard-layout {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 2.5rem;
+        margin-top: 2rem;
+        align-items: start;
+    }
+
+    /* --- HEADER --- */
+    .app-header {
+        background-color: var(--white);
+        border-bottom: 1px solid var(--border-color);
+        padding: 1rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .header-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+    }
+
+    .logo-wordmark {
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 300;
+        font-size: 2.2rem;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        color: var(--cherry-red);
+        display: flex;
+        flex-direction: column;
+        line-height: 0.9;
+    }
+
+    .logo-wordmark span {
+        font-size: 0.65rem;
+        letter-spacing: 2px;
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        color: var(--text-muted);
+        margin-top: 4px;
+    }
+
+    .search-bar-container {
+        flex: 1;
+        max-width: 450px;
+        position: relative;
+    }
+
+    .search-bar-container i {
+        position: absolute;
+        left: 1.2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+
+    .search-input {
+        width: 100%;
+        background-color: var(--warm-ivory);
+        padding: 0.75rem 1.2rem 0.75rem 2.8rem;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        transition: var(--transition);
+        border: 1px solid transparent;
+    }
+
+    .search-input:focus {
+        background-color: var(--white);
+        border-color: var(--soft-rose);
+        box-shadow: var(--shadow-subtle);
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .streak-card {
+        background: linear-gradient(135deg, var(--blush-pink), var(--warm-ivory));
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--cherry-red);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: 1px solid rgba(168, 28, 48, 0.1);
+    }
+
+    .icon-btn {
+        background: none;
+        font-size: 1.2rem;
+        color: var(--text-main);
+        cursor: pointer;
+        position: relative;
+        padding: 0.5rem;
+        transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+        color: var(--cherry-red);
+    }
+
+    .icon-btn .badge {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        width: 6px;
+        height: 6px;
+        background-color: var(--cherry-red);
+        border-radius: 50%;
+    }
+
+    .continue-reading-btn {
+        background-color: var(--cherry-red);
+        color: var(--white);
+        padding: 0.7rem 1.4rem;
+        border-radius: 25px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: 0 4px 15px rgba(168, 28, 48, 0.15);
+    }
+
+    .continue-reading-btn:hover {
+        background-color: var(--deep-burgundy);
+        transform: translateY(-1px);
+    }
+
+    .user-profile-img {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--muted-gold), var(--soft-rose));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-weight: 600;
+        font-size: 0.9rem;
+        border: 2px solid var(--white);
+        box-shadow: var(--shadow-subtle);
+    }
+
+    /* --- STICKY NAVIGATION --- */
+    .sticky-nav {
+        background-color: var(--white);
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 75px;
+        z-index: 999;
+        padding: 0.75rem 0;
+    }
+
+    .nav-list {
+        display: flex;
+        justify-content: center;
+        gap: 2.5rem;
+    }
+
+    .nav-item a {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        letter-spacing: 0.5px;
+        position: relative;
+        padding: 0.5rem 0;
+    }
+
+    .nav-item a:hover, .nav-item.active a {
+        color: var(--cherry-red);
+    }
+
+    .nav-item a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background-color: var(--cherry-red);
+        transition: var(--transition);
+        transform: translateX(-50%);
+    }
+
+    .nav-item:hover a::after, .nav-item.active a::after {
+        width: 100%;
+    }
+
+    /* --- SIDEBAR --- */
+    .sidebar {
+        background-color: var(--white);
+        border-radius: 16px;
+        padding: 1.75rem;
+        box-shadow: var(--shadow-subtle);
+        border: 1px solid rgba(231, 229, 228, 0.6);
+    }
+
+    .sidebar-section {
+        margin-bottom: 2.2rem;
+    }
+
+    .sidebar-section:last-child {
+        margin-bottom: 0;
+    }
+
+    .sidebar-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: var(--deep-burgundy);
+        margin-bottom: 1rem;
+        border-bottom: 1px solid var(--warm-ivory);
+        padding-bottom: 0.4rem;
+    }
+
+    .sidebar-list-item {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 0.9rem;
+    }
+
+    .sidebar-list-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .mini-cover {
+        width: 40px;
+        height: 58px;
+        border-radius: 4px;
+        background: linear-gradient(135deg, var(--cherry-red), var(--deep-burgundy));
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.6rem;
+        font-family: 'Cormorant Garamond', serif;
+        padding: 0.2rem;
+        text-align: center;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .mini-cover.variant-2 { background: linear-gradient(135deg, var(--muted-gold), var(--soft-brown)); }
+    .mini-cover.variant-3 { background: linear-gradient(135deg, var(--text-main), var(--cherry-red)); }
+
+    .sidebar-item-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .sidebar-item-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .sidebar-item-sub {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .genre-tag-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .sidebar-genre-tag {
+        background-color: var(--warm-ivory);
+        padding: 0.4rem 0.8rem;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        color: var(--text-main);
+        font-weight: 500;
+    }
+
+    .sidebar-genre-tag:hover {
+        background-color: var(--blush-pink);
+        color: var(--cherry-red);
+    }
+
+    .challenge-box {
+        background: linear-gradient(135deg, var(--warm-ivory), var(--blush-pink));
+        border-radius: 12px;
+        padding: 1rem;
+        border: 1px solid rgba(168, 28, 48, 0.05);
+    }
+
+    .challenge-progress-text {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+    }
+
+    .sidebar-stat-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+    }
+
+    .sidebar-stat-card {
+        background-color: var(--warm-ivory);
+        padding: 0.75rem;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    .sidebar-stat-num {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--cherry-red);
+        line-height: 1.2;
+    }
+
+    .sidebar-stat-label {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* --- MAIN CONTENT SECTIONS --- */
+    .content-area {
+        display: flex;
+        flex-direction: column;
+        gap: 3.5rem;
+        margin-bottom: 5rem;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 0.5rem;
+    }
+
+    .section-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2rem;
+        font-weight: 500;
+        color: var(--deep-burgundy);
+        position: relative;
+    }
+
+    .view-all-link {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--cherry-red);
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .view-all-link:hover {
+        color: var(--deep-burgundy);
+    }
+
+    /* CARD STYLE: PREMIUM BOOK COVER */
+    .book-card {
+        background-color: var(--white);
+        border-radius: 16px;
+        padding: 1rem;
+        box-shadow: var(--shadow-subtle);
+        border: 1px solid rgba(231, 229, 228, 0.5);
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .book-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-premium);
+        border-color: var(--soft-rose);
+    }
+
+    .book-cover-wrapper {
+        position: relative;
+        aspect-ratio: 2 / 3;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 1rem;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        perspective: 1000px;
+    }
+
+    .premium-gradient-cover {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 1.5rem 1rem;
+        color: var(--white);
+        text-align: center;
+        position: relative;
+    }
+
+    .premium-gradient-cover::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 12px;
+        height: 100%;
+        background: linear-gradient(to right, rgba(0,0,0,0.15), rgba(0,0,0,0.0) 80%);
+        z-index: 2;
+    }
+
+    .cover-1 { background: linear-gradient(145deg, var(--deep-burgundy), var(--cherry-red)); }
+    .cover-2 { background: linear-gradient(145deg, #2D1B4E, #5B21B6); }
+    .cover-3 { background: linear-gradient(145deg, var(--soft-brown), var(--muted-gold)); }
+    .cover-4 { background: linear-gradient(145deg, #0F172A, #334155); }
+    .cover-5 { background: linear-gradient(145deg, #064E3B, #059669); }
+    .cover-6 { background: linear-gradient(145deg, #701A75, #D946EF); }
+
+    .cover-brand {
+        font-size: 0.55rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        opacity: 0.7;
+    }
+
+    .cover-main-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.4rem;
+        font-weight: 400;
+        line-height: 1.2;
+        margin: auto 0;
+        font-style: italic;
+    }
+
+    .cover-author-name {
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        opacity: 0.8;
+    }
+
+    .book-details {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .book-genre {
+        font-size: 0.75rem;
+        color: var(--cherry-red);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.25rem;
+    }
+
+    .book-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--text-main);
+        margin-bottom: 0.25rem;
+    }
+
+    .book-author {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-bottom: 0.75rem;
+    }
+
+    .book-meta {
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.8rem;
+        border-top: 1px solid var(--warm-ivory);
+        padding-top: 0.75rem;
+        color: var(--text-muted);
+    }
+
+    .book-rating {
+        color: var(--muted-gold);
+        font-weight: 500;
+    }
+
+    /* GRIDS FOR SECTIONS */
+    .grid-4-cols {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+    }
+
+    .grid-3-cols {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    /* SECTION 2: CONTINUE READING */
+    .continue-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .continue-card {
+        background-color: var(--white);
+        border-radius: 16px;
+        padding: 1.25rem;
+        box-shadow: var(--shadow-subtle);
+        border: 1px solid rgba(231, 229, 228, 0.5);
+        display: flex;
+        gap: 1.25rem;
+        transition: var(--transition);
+    }
+
+    .continue-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-premium);
+    }
+
+    .continue-card .book-cover-wrapper {
+        width: 90px;
+        height: 135px;
+        margin-bottom: 0;
+    }
+
+    .continue-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .progress-container {
+        margin: 0.8rem 0;
+    }
+
+    .progress-bar-bg {
+        background-color: var(--warm-ivory);
+        height: 4px;
+        border-radius: 2px;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .progress-bar-fill {
+        background-color: var(--cherry-red);
+        height: 100%;
+        border-radius: 2px;
+        transition: width 0.5s ease;
+    }
+
+    .progress-stats {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+    }
+
+    .card-action-btn {
+        background-color: var(--warm-ivory);
+        color: var(--text-main);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        text-align: center;
+        margin-top: 0.5rem;
+        align-self: flex-start;
+    }
+
+    .continue-card:hover .card-action-btn {
+        background-color: var(--cherry-red);
+        color: var(--white);
+    }
+
+    /* SECTION 4: POPULAR GENRES */
+    .genre-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.2rem;
+    }
+
+    .genre-card {
+        background-color: var(--white);
+        border-radius: 14px;
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: var(--shadow-subtle);
+        border: 1px solid rgba(231, 229, 228, 0.5);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .genre-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background-color: var(--cherry-red);
+        opacity: 0;
+        transition: var(--transition);
+    }
+
+    .genre-card:hover::before {
+        opacity: 1;
+    }
+
+    .genre-card:hover {
+        transform: scale(1.03);
+        box-shadow: var(--shadow-premium);
+        border-color: var(--soft-rose);
+    }
+
+    .genre-icon {
+        font-size: 1.5rem;
+        color: var(--cherry-red);
+        margin-bottom: 0.75rem;
+    }
+
+    .genre-name {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--deep-burgundy);
+    }
+
+    .genre-count {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin-top: 0.25rem;
+    }
+
+    /* SECTION 5: TOP AUTHORS */
+    .author-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+    }
+
+    .author-card {
+        background-color: var(--white);
+        border-radius: 16px;
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: var(--shadow-subtle);
+        border: 1px solid rgba(231, 229, 228, 0.5);
+        transition: var(--transition);
+    }
+
+    .author-card:hover {
+        box-shadow: var(--shadow-premium);
+        transform: translateY(-4px);
+    }
+
+    .author-avatar {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        margin: 0 auto 1rem auto;
+        background: linear-gradient(135deg, var(--blush-pink), var(--soft-rose));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: var(--cherry-red);
+        border: 2px solid var(--warm-ivory);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .author-name {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--text-main);
+    }
+
+    .author-stats {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin: 0.5rem 0 1rem 0;
+    }
+
+    .author-rating {
+        font-size: 0.8rem;
+        color: var(--muted-gold);
+        margin-bottom: 1rem;
+    }
+
+    .follow-btn {
+        background-color: var(--warm-ivory);
+        color: var(--text-main);
+        padding: 0.4rem 1.2rem;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-block;
+    }
+
+    .follow-btn:hover {
+        background-color: var(--cherry-red);
+        color: var(--white);
+    }
+
+    /* SECTION 6: COMMUNITY REVIEWS */
+    .review-card {
+        background-color: var(--white);
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow-subtle);
+        border: 1px solid rgba(231, 229, 228, 0.5);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .review-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .reviewer-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .reviewer-name {
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .review-book-target {
+        font-size: 0.75rem;
+        color: var(--cherry-red);
+    }
+
+    .review-text {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        font-style: italic;
+        line-height: 1.5;
+        position: relative;
+    }
+
+    /* SECTION 7: READING STATISTICS */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+    }
+
+    .stat-card {
+        background: linear-gradient(135deg, var(--white), var(--warm-ivory));
+        border-radius: 16px;
+        padding: 1.75rem;
+        box-shadow: var(--shadow-subtle);
+        border: 1px solid rgba(231, 229, 228, 0.5);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .stat-icon {
+        font-size: 1.5rem;
+        color: var(--cherry-red);
+        margin-bottom: 0.25rem;
+    }
+
+    .stat-value {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--deep-burgundy);
+        line-height: 1;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+
+    /* --- FOOTER --- */
+    .app-footer {
+        background-color: var(--white);
+        border-top: 1px solid var(--border-color);
+        padding: 4rem 2rem 2rem 2rem;
+        margin-top: 5rem;
+    }
+
+    .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr repeat(3, 1fr);
+        gap: 3rem;
+        padding-bottom: 3rem;
+        border-bottom: 1px solid var(--warm-ivory);
+    }
+
+    .footer-brand-section {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .footer-tagline {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.3rem;
+        font-style: italic;
+        color: var(--text-muted);
+    }
+
+    .footer-about {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        max-width: 320px;
+    }
+
+    .footer-column-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--deep-burgundy);
+        margin-bottom: 1.25rem;
+        letter-spacing: 0.5px;
+    }
+
+    .footer-links-list display: flex;
+    .footer-links-list flex-direction: column;
+    .footer-links-list gap: 0.75rem;
+
+    .footer-links-list li a {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+
+    .footer-links-list li a:hover {
+        color: var(--cherry-red);
+        padding-left: 4px;
+    }
+
+    .footer-credit-area {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-top: 2rem;
+        text-align: center;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+    }
+
+    .credit-designer {
+        font-weight: 600;
+        color: var(--deep-burgundy);
+        display: block;
+        margin-bottom: 0.25rem;
+    }
+
+    /* --- RESPONSIVE DESIGN (MEDIA QUERIES) --- */
+    @media (max-width: 1200px) {
+        .grid-4-cols { grid-template-columns: repeat(3, 1fr); }
+        .author-grid { grid-template-columns: repeat(3, 1fr); }
+        .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        .genre-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 1024px) {
+        .dashboard-layout {
+            grid-template-columns: 1fr;
+        }
+        .sidebar {
+            display: none; /* Hide sidebar layout on mobile/tablet for pure dashboard simplicity */
+        }
+        .nav-list {
+            gap: 1.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .grid-4-cols, .grid-3-cols, .author-grid, .genre-grid, .continue-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .header-inner {
+            flex-wrap: wrap;
+        }
+        .search-bar-container {
+            order: 3;
+            max-width: 100%;
+            width: 100%;
+        }
+        .sticky-nav {
+            top: 125px;
+            overflow-x: auto;
+            padding: 0.75rem 1rem;
+        }
+        .nav-list {
+            justify-content: flex-start;
+            width: max-content;
+        }
+        .footer-inner {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .grid-4-cols, .grid-3-cols, .author-grid, .genre-grid, .continue-grid, .stats-grid {
+            grid-template-columns: 1fr;
+        }
+        .header-actions .streak-card, .header-actions .continue-reading-btn {
+            display: none;
+        }
+    }
+</style>
+
+```
+
+```
+<header class="app-header">
+    <div class="header-inner">
+        <a href="#" class="logo-wordmark">
+            Cherry
+            <span>Every Story Finds a Heart</span>
+        </a>
+        
+        <div class="search-bar-container">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" class="search-input" placeholder="Search stories, authors, genres...">
+        </div>
+
+        <div class="header-actions">
+            <div class="streak-card">
+                <i class="fa-solid fa-fire"></i> 5 Day Streak
+            </div>
+            <button class="continue-reading-btn">
+                <i class="fa-solid fa-book-open" style="margin-right: 6px;"></i> Continue
+            </button>
+            <button class="icon-btn">
+                <i class="fa-regular fa-bell"></i>
+                <span class="badge"></span>
+            </button>
+            <div class="user-profile-img">SO</div>
+        </div>
+    </div>
+</header>
+
+<nav class="sticky-nav">
+    <div class="app-container">
+        <ul class="nav-list">
+            <li class="nav-item active"><a href="#home"><i class="fa-solid fa-house" style="margin-right: 6px; font-size: 0.8rem;"></i>Home</a></li>
+            <li class="nav-item"><a href="#discover">Discover</a></li>
+            <li class="nav-item"><a href="#library">Library</a></li>
+            <li class="nav-item"><a href="#genres">Genres</a></li>
+            <li class="nav-item"><a href="#community">Community</a></li>
+            <li class="nav-item"><a href="#authors">Authors</a></li>
+            <li class="nav-item"><a href="#bookmarks">Bookmarks</a></li>
+            <li class="nav-item"><a href="#profile">Profile</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="app-container">
+    <div class="dashboard-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Continue Reading</h3>
+                <div class="sidebar-list-item">
+                    <div class="mini-cover">The Velvet Room</div>
+                    <div class="sidebar-item-info">
+                        <h4 class="sidebar-item-title">The Velvet Room</h4>
+                        <p class="sidebar-item-sub">Ch. 14 • 85% left</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Recently Read</h3>
+                <div class="sidebar-list-item">
+                    <div class="mini-cover variant-2">Whispers of Time</div>
+                    <div class="sidebar-item-info">
+                        <h4 class="sidebar-item-title">Whispers of Time</h4>
+                        <p class="sidebar-item-sub">Completed yesterday</p>
+                    </div>
+                </div>
+                <div class="sidebar-list-item">
+                    <div class="mini-cover variant-3">Golden Hour</div>
+                    <div class="sidebar-item-info">
+                        <h4 class="sidebar-item-title">Golden Hour</h4>
+                        <p class="sidebar-item-sub">Read 3 days ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Trending Stories</h3>
+                <div class="sidebar-list-item">
+                    <div class="sidebar-item-info">
+                        <h4 class="sidebar-item-title">1. Crimson Horizons</h4>
+                        <p class="sidebar-item-sub">Fantasy • 124K Reads</p>
+                    </div>
+                </div>
+                <div class="sidebar-list-item">
+                    <div class="sidebar-item-info">
+                        <h4 class="sidebar-item-title">2. Midnight Monologues</h4>
+                        <p class="sidebar-item-sub">Poetry • 98K Reads</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Popular Genres</h3>
+                <div class="genre-tag-cloud">
+                    <a href="#" class="sidebar-genre-tag">Romance</a>
+                    <a href="#" class="sidebar-genre-tag">Fantasy</a>
+                    <a href="#" class="sidebar-genre-tag">Mystery</a>
+                    <a href="#" class="sidebar-genre-tag">Slice of Life</a>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Favorite Authors</h3>
+                <div class="sidebar-list-item">
+                    <div class="sidebar-item-info">
+                        <h4 class="sidebar-item-title">Eleanor Vance</h4>
+                        <p class="sidebar-item-sub">5 Published Stories</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Reading Challenge</h3>
+                <div class="challenge-box">
+                    <div class="challenge-progress-text">
+                        <span>Annual Goal</span>
+                        <span>12/25 Books</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 48%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Reading Statistics</h3>
+                <div class="sidebar-stat-grid">
+                    <div class="sidebar-stat-card">
+                        <div class="sidebar-stat-num">34</div>
+                        <div class="sidebar-stat-label">Hours</div>
+                    </div>
+                    <div class="sidebar-stat-card">
+                        <div class="sidebar-stat-num">89%</div>
+                        <div class="sidebar-stat-label">Goal Met</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content-area">
+
+            <section id="featured">
+                <div class="section-header">
+                    <h2 class="section-title">Featured Stories</h2>
+                    <a href="#" class="view-all-link">Explore Masterpieces <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+                <div class="grid-4-cols">
+                    <div class="book-card">
+                        <div class="book-cover-wrapper">
+                            <div class="premium-gradient-cover cover-1">
+                                <span class="cover-brand">Cherry Editorial</span>
+                                <h3 class="cover-main-title">The Inheritance of Light</h3>
+                                <span class="cover-author-name">Aveline Vance</span>
+                            </div>
+                        </div>
+                        <div class="book-details">
+                            <span class="book-genre">Fantasy</span>
+                            <h4 class="book-title">The Inheritance of Light</h4>
+                            <p class="book-author">by Aveline Vance</p>
+                            <div class="book-meta">
+                                <span class="book-rating"><i class="fa-solid fa-star"></i> 4.9</span>
+                                <span><i class="fa-regular fa-eye"></i> 45.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-card">
+                        <div class="book-cover-wrapper">
+                            <div class="premium-gradient-cover cover-2">
+                                <span class="cover-brand">Cherry Editorial</span>
+                                <h3 class="cover-main-title">Echoes in the Autumn</h3>
+                                <span class="cover-author-name">Julian Cross</span>
+                            </div>
+                        </div>
+                        <div class="book-details">
+                            <span class="book-genre">Romance</span>
+                            <h4 class="book-title">Echoes in the Autumn</h4>
+                            <p class="book-author">by Julian Cross</p>
+                            <div class="book-meta">
+                                <span class="book-rating"><i class="fa-solid fa-star"></i> 4.8</span>
+                                <span><i class="fa-regular fa-eye"></i> 32.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-card">
+                        <div class="book-cover-wrapper">
+                            <div class="premium-gradient-cover cover-3">
+                                <span class="cover-brand">Cherry Editorial</span>
+                                <h3 class="cover-main-title">The Clockwork Conspiracy</h3>
+                                <span class="cover-author-name">H.G. Wellsbury</span>
+                            </div>
+                        </div>
+                        <div class="book-details">
+                            <span class="book-genre">Mystery</span>
+                            <h4 class="book-title">The Clockwork Conspiracy</h4>
+                            <p class="book-author">by H.G. Wellsbury</p>
+                            <div class="book-meta">
+                                <span class="book-rating"><i class="fa-solid fa-star"></i> 4.7</span>
+                                <span><i class="fa-regular fa-eye"></i> 18.9K</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-card">
+                        <div class="book-cover-wrapper">
+                            <div class="premium-gradient-cover cover-4">
+                                <span class="cover-brand">Cherry Editorial</span>
+                                <h3 class="cover-main-title">Beneath the Concrete</h3>
+                                <span class="cover-author-name">Serafina Milo</span>
+                            </div>
+                        </div>
+                        <div class="book-details">
+                            <span class="book-genre">Thriller</span>
+                            <h4 class="book-title">Beneath the Concrete</h4>
+                            <p class="book-author">by Serafina Milo</p>
+                            <div class="book-meta">
+                                <span class="book-rating"><i class="fa-solid fa-star"></i> 4.9</span>
+                                <span><i class="fa-regular fa-eye"></i> 29.4K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="continue-reading">
+                <div class="section-header">
+                    <h2 class="section-title">Continue Reading</h2>
+                </div>
+                <div class="continue-grid">
+                    <div class="continue-card">
+                        <div class="book-cover-wrapper">
+                            <div class="premium-gradient-cover cover-5">
+                                <h3 class="cover-main-title" style="font-size: 0.9rem;">The Botanist's Dilemma</h3>
+                            </div>
+                        </div>
+                        <div class="continue-info">
+                            <span class="book-genre">Historical Fiction</span>
+                            <h4 class="book-title" style="font-size: 1.1rem;">The Botanist's Dilemma</h4>
+                            <p class="book-author" style="margin-bottom: 0.25rem;">Chapter 18 of 32</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 56%;"></div>
+                                </div>
+                                <div class="progress-stats" style="margin-top: 4px;">
+                                    <span>56% Completed</span>
+                                    <span>approx. 12 mins left</span>
+                                </div>
+                            </div>
+                            <a href="#" class="card-action-btn">Resume Reading</a>
+                        </div>
+                    </div>
+
+                    <div class="continue-card">
+                        <div class="book-cover-wrapper">
+                            <div class="premium-gradient-cover cover-6">
+                                <h3 class="cover-main-title" style="font-size: 0.9rem;">Starlight Requiem</h3>
+                            </div>
+                        </div>
+                        <div class="continue-info">
+                            <span class="book-genre">Science Fiction</span>
+                            <h4 class="book-title" style="font-size: 1.1rem;">Starlight Requiem</h4>
+                            <p class="book-author" style="margin-bottom: 0.25rem;">Chapter 3 of 24</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 12%;"></div>
+                                </div>
+                                <div class="progress-stats" style="margin-top: 4px;">
+                                    <span>12% Completed</span>
+                                    <span>approx. 1h 40m left</span>
+                                </div>
+                            </div>
+                            <a href="#" class="card-action-btn">Resume Reading</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="trending">
+                <div class="section-header">
+                    <h2 class="section-title">Trending This Week</h2>
+                </div>
+                <div class="grid-4-cols">
+                    <div class="book-card">
+                        <div class="book-cover-wrapper"><div class="premium-gradient-cover cover-2"><h3 class="cover-main-title">The Art of Letting Go</h3></div></div>
+                        <div class="book-details">
+                            <span class="book-genre">Slice of Life</span>
+                            <h4 class="book-title">The Art of Letting Go</h4>
+                            <div class="book-meta">
+                                <span><i class="fa-regular fa-heart"></i> 12K</span>
+                                <span><i class="fa-regular fa-comment"></i> 842</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-card">
+                        <div class="book-cover-wrapper"><div class="premium-gradient-cover cover-4"><div class="cover-main-title">Pacific Drive</div></div></div>
+                        <div class="book-details">
+                            <span class="book-genre">Thriller</span>
+                            <h4 class="book-title">Pacific Drive</h4>
+                            <div class="book-meta">
+                                <span><i class="fa-regular fa-heart"></i> 9.8K</span>
+                                <span><i class="fa-regular fa-comment"></i> 611</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-card">
+                        <div class="book-cover-wrapper"><div class="premium-gradient-cover cover-1"><div class="cover-main-title">Crown of Embers</div></div></div>
+                        <div class="book-details">
+                            <span class="book-genre">Fantasy</span>
+                            <h4 class="book-title">Crown of Embers</h4>
+                            <div class="book-meta">
+                                <span><i class="fa-regular fa-heart"></i> 15.4K</span>
+                                <span><i class="fa-regular fa-comment"></i> 1.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-card">
+                        <div class="book-cover-wrapper"><div class="premium-gradient-cover cover-3"><div class="cover-main-title">Unspoken Truths</div></div></div>
+                        <div class="book-details">
+                            <span class="book-genre">Mystery</span>
+                            <h4 class="book-title">Unspoken Truths</h4>
+                            <div class="book-meta">
+                                <span><i class="fa-regular fa-heart"></i> 7.2K</span>
+                                <span><i class="fa-regular fa-comment"></i> 430</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="popular-genres">
+                <div class="section-header">
+                    <h2 class="section-title">Popular Genres</h2>
+                </div>
+                <div class="genre-grid">
+                    <div class="genre-card">
+                        <div class="genre-icon"><i class="fa-solid fa-heart"></i></div>
+                        <div class="genre-name">Romance</div>
+                        <div class="genre-count">1,240 stories</div>
+                    </div>
+                    <div class="genre-card">
+                        <div class="genre-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <div class="genre-name">Fantasy</div>
+                        <div class="genre-count">945 stories</div>
+                    </div>
+                    <div class="genre-card">
+                        <div class="genre-icon"><i class="fa-solid fa-magnifying-glass-darkened"></i></div>
+                        <div class="genre-name">Mystery</div>
+                        <div class="genre-count">620 stories</div>
+                    </div>
+                    <div class="genre-card">
+                        <div class="genre-icon"><i class="fa-solid fa-skull"></i></div>
+                        <div class="genre-name">Thriller</div>
+                        <div class="genre-count">480 stories</div>
+                    </div>
+                    <div class="genre-card">
+                        <div class="genre-icon"><i class="fa-solid fa-gavel"></i></div>
+                        <div class="genre-name">Historical Fiction</div>
+                        <div class="genre-count">315 stories</div>
+                    </div>
+                    <div class="genre-card">
+                        <div class="genre-icon"><i class="fa-solid fa-shuttle-space"></i></div>
+                        <div class="genre-name">Science Fiction</div>
+                        <div class="genre-count">512 stories</div>
+                    </div>
+                    <div class="genre-card">
+                        <div class="genre-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="genre-name">Young Adult</div>
+                        <div class="genre-count">880 stories</div>
+                    </div>
+                    <div class="genre-card">
+                        <div class="genre-icon"><i class="fa-solid fa-mug-saucer"></i></div>
+                        <div class="genre-name">Slice of Life</div>
+                        <div class="genre-count">710 stories</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="top-authors">
+                <div class="section-header">
+                    <h2 class="section-title">Top Authors This Month</h2>
+                </div>
+                <div class="author-grid">
+                    <div class="author-card">
+                        <div class="author-avatar">EV</div>
+                        <div class="author-name">Eleanor Vance</div>
+                        <div class="author-stats">14.5K Followers • 8 Stories</div>
+                        <div class="author-rating"><i class="fa-solid fa-star"></i> 4.95 Avg</div>
+                        <span class="follow-btn">Follow</span>
+                    </div>
+                    <div class="author-card">
+                        <div class="author-avatar">JC</div>
+                        <div class="author-name">Julian Cross</div>
+                        <div class="author-stats">9.2K Followers • 4 Stories</div>
+                        <div class="author-rating"><i class="fa-solid fa-star"></i> 4.80 Avg</div>
+                        <span class="follow-btn">Follow</span>
+                    </div>
+                    <div class="author-card">
+                        <div class="author-avatar">SM</div>
+                        <div class="author-name">Serafina Milo</div>
+                        <div class="author-stats">22.1K Followers • 11 Stories</div>
+                        <div class="author-rating"><i class="fa-solid fa-star"></i> 4.90 Avg</div>
+                        <span class="follow-btn">Follow</span>
+                    </div>
+                    <div class="author-card">
+                        <div class="author-avatar">HW</div>
+                        <div class="author-name">H.G. Wellsbury</div>
+                        <div class="author-stats">6.4K Followers • 3 Stories</div>
+                        <div class="author-rating"><i class="fa-solid fa-star"></i> 4.65 Avg</div>
+                        <span class="follow-btn">Follow</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reviews">
+                <div class="section-header">
+                    <h2 class="section-title">Community Reviews</h2>
+                </div>
+                <div class="grid-3-cols">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-info">
+                                <span class="reviewer-name">Clara Oswald</span>
+                                <span class="review-book-target">on "The Inheritance of Light"</span>
+                            </div>
+                            <span class="book-rating"><i class="fa-solid fa-star"></i> 5.0</span>
+                        </div>
+                        <p class="review-text">"Prose that breathes and sparkles. The world-building avoids traditional tropes, making it feel utterly innovative yet beautifully nostalgic."</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-info">
+                                <span class="reviewer-name">James Moriarty</span>
+                                <span class="review-book-target">on "The Clockwork Conspiracy"</span>
+                            </div>
+                            <span class="book-rating"><i class="fa-solid fa-star"></i> 4.5</span>
+                        </div>
+                        <p class="review-text">"A beautifully crafted mystery layout. The pacing was calculated perfectly, keeping me up until late hours trying to decode the twists."</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-info">
+                                <span class="reviewer-name">Lily Evans</span>
+                                <span class="review-book-target">on "Echoes in the Autumn"</span>
+                            </div>
+                            <span class="book-rating"><i class="fa-solid fa-star"></i> 5.0</span>
+                        </div>
+                        <p class="review-text">"Exquisite luxury storytelling. It reads like poetry while maintaining deeply relatable characters that broke and mended my heart."</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="statistics">
+                <div class="section-header">
+                    <h2 class="section-title">Your Reading Statistics</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
+                        <div class="stat-value">14</div>
+                        <div class="stat-label">Books Read Completely</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+                        <div class="stat-value">142</div>
+                        <div class="stat-label">Hours Spent Reading</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-bookmark"></i></div>
+                        <div class="stat-value">48</div>
+                        <div class="stat-label">Original Stories Saved</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                        <div class="stat-value">18</div>
+                        <div class="stat-label">Max Daily Streak</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="recommended">
+                <div class="section-header">
+                    <h2 class="section-title">Recommended For You</h2>
+                </div>
+                <div class="grid-4-cols">
+                    <div class="book-card">
+                        <div class="book-cover-wrapper"><div class="premium-gradient-cover cover-3"><div class="cover-main-title">The Glass Menagerie</div></div></div>
+                        <div class="book-details">
+                            <span class="book-genre">Historical Fiction</span>
+                            <h4 class="book-title">The Glass Menagerie</h4>
+                            <p class="book-author">by Arthur Miller</p>
+                            <div class="book-meta">
+                                <span class="book-rating"><i class="fa-solid fa-star"></i> 4.8</span>
+                                <span>Based on history interests</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-card">
+                        <div class="book-cover-wrapper"><div class="premium-gradient-cover cover-6"><div class="cover-main-title">Nebula's Cry</div></div></div>
+                        <div class="book-details">
+                            <span class="book-genre">Science Fiction</span>
+                            <h4 class="book-title">Nebula's Cry</h4>
+                            <p class="book-author">by Isaac Asimov</p>
+                            <div class="book-meta">
+                                <span class="book-rating"><i class="fa-solid fa-star"></i> 4.9</span>
+                                <span>98% Match for you</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-card">
+                        <div class="book-cover-wrapper"><div class="premium-gradient-cover cover-1"><div class="cover-main-title">Crimson Ribbons</div></div></div>
+                        <div class="book-details">
+                            <span class="book-genre">Romance</span>
+                            <h4 class="book-title">Crimson Ribbons</h4>
+                            <p class="book-author">by Colleen Hoover</p>
+                            <div class="book-meta">
+                                <span class="book-rating"><i class="fa-solid fa-star"></i> 4.6</span>
+                                <span>Trending in Romance</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-card">
+                        <div class="book-cover-wrapper"><div class="premium-gradient-cover cover-5"><div class="cover-main-title">Shadows of Truth</div></div></div>
+                        <div class="book-details">
+                            <span class="book-genre">Mystery</span>
+                            <h4 class="book-title">Shadows of Truth</h4>
+                            <p class="book-author">by Agatha Christie</p>
+                            <div class="book-meta">
+                                <span class="book-rating"><i class="fa-solid fa-star"></i> 4.9</span>
+                                <span>Highly recommended</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<footer class="app-footer">
+    <div class="footer-inner">
+        <div class="footer-brand-section">
+            <a href="#" class="logo-wordmark" style="font-size: 1.8rem;">Cherry</a>
+            <p class="footer-tagline">Every Story Finds a Heart.</p>
+            <p class="footer-about">A premium literary destination engineered to discover immersive, high-curated digital manuscripts across global literary communities.</p>
+        </div>
+        <div>
+            <h4 class="footer-column-title">Legal</h4>
+            <ul class="footer-links-list">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-column-title">Support</h4>
+            <ul class="footer-links-list">
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Community Guidelines</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-column-title">Company</h4>
+            <ul class="footer-links-list">
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Publishing Careers</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-credit-area">
+        <span class="credit-designer">Designed & Developed by Sabillah Okta Ramadhani</span>
+        This application is a fictional online reading platform created as a Computer Programming Final Project.
+    </div>
+</footer>
+
+```
